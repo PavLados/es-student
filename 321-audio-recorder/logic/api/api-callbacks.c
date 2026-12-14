@@ -404,6 +404,29 @@ static void cmd_stream_stop(const command_t *command)
            (unsigned)stream_task_get_overruns());
 }
 
+static void cmd_generate_tone(const command_t *command)
+{
+    uint32_t hz;
+    if (command->argc != 1 || !parse_u32(command->argv[0], &hz))
+    {
+        printf("error: usage generate_tone <Hz>\n");
+        return;
+    }
+    if (!platform_tone_set(hz))
+    {
+        printf("error: Hz must be 0 or 20..20000\n");
+        return;
+    }
+    if (hz == 0)
+    {
+        printf("tone: off\n");
+    }
+    else
+    {
+        printf("tone: %u Hz\n", (unsigned)hz);
+    }
+}
+
 const api_command_t api_commands[] = {
     { "info", "device passport", cmd_info },
     { "uptime", "time since reset", cmd_uptime },
@@ -418,6 +441,7 @@ const api_command_t api_commands[] = {
     { "dma_cap", "capture a block: dma_cap <N>", cmd_dma_cap },
     { "stream_start", "start stream: stream_start [8|16]", cmd_stream_start },
     { "stream_stop", "stop stream and show totals", cmd_stream_stop },
+    { "generate_tone", "set tone: generate_tone <Hz>", cmd_generate_tone },
     { "button", "show button state and press count", cmd_button },
     { "get_voltage", "voltage on GP26, ADC input 0", cmd_get_voltage },
     { "get_temp", "chip temperature, degrees Celsius", cmd_get_temp },

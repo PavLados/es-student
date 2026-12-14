@@ -1,10 +1,14 @@
 #include "platform/platform.h"
 #include "hardware/adc.h"
+#include "hardware/clocks.h"
 #include "hardware/dma.h"
 #include "hardware/irq.h"
+#include "hardware/pwm.h"
 #include "pico/stdlib.h"
 
 #define BUTTON_PIN 15
+#define TONE_PIN 20
+#define TONE_COUNT_HZ 1000000
 #define CHARGE_PIN 22
 #define ADC_PIN 26
 #define ADC_CHANNEL 0
@@ -351,6 +355,13 @@ void platform_init(void)
     adc_gpio_init(ADC_PIN);
     adc_set_temp_sensor_enabled(true);
 
+    uint slice = pwm_gpio_to_slice_num(TONE_PIN);
+    gpio_set_function(TONE_PIN, GPIO_FUNC_PWM);
+    pwm_set_clkdiv(slice, (float)clock_get_hz(clk_sys) / TONE_COUNT_HZ);
+    pwm_set_wrap(slice, 999);
+    pwm_set_gpio_level(TONE_PIN, 0);
+    pwm_set_enabled(slice, true);
+
     block_channel = dma_claim_unused_channel(true);
     dma_channel_set_irq1_enabled(block_channel, true);
     irq_set_exclusive_handler(DMA_IRQ_1, on_block_done);
@@ -360,6 +371,23 @@ void platform_init(void)
     stream_channels[1] = dma_claim_unused_channel(true);
     irq_set_exclusive_handler(DMA_IRQ_0, on_stream_buffer);
     irq_set_enabled(DMA_IRQ_0, true);
+}
+
+bool platform_tone_set(uint32_t freq_hz)
+{
+    if (freq_hz == 0)
+    {
+        pwm_set_gpio_level(TONE_PIN, 0);
+        return true;
+    }
+    if (freq_hz < 20 || freq_hz > 20000)
+    {
+        return false;
+    }
+    uint32_t period = TONE_COUNT_HZ / freq_hz;
+    pwm_set_wrap(pwm_gpio_to_slice_num(TONE_PIN), period - 1);
+    pwm_set_gpio_level(TONE_PIN, period / 2);
+    return true;
 }
 
 void platform_led_set(bool on)
