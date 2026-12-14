@@ -1,4 +1,5 @@
 #include "api.h"
+#include "button-task.h"
 #include "device.h"
 #include "led-task.h"
 #include "profiling.h"
@@ -145,6 +146,13 @@ static void cmd_led_period(const command_t *command)
     print_led_state();
 }
 
+static void cmd_button(const command_t *command)
+{
+    (void)command;
+    printf("button: %s, presses %u\n", button_task_is_pressed() ? "pressed" : "released",
+           (unsigned)button_task_get_press_count());
+}
+
 static const api_command_t api_commands[] = {
     { "info", "device passport", cmd_info },
     { "uptime", "time since reset", cmd_uptime },
@@ -152,6 +160,7 @@ static const api_command_t api_commands[] = {
     { "led_disable", "turn LED off", cmd_led_disable },
     { "led_blink", "blink LED", cmd_led_blink },
     { "led_period", "set blink period: led_period <period_ms>", cmd_led_period },
+    { "button", "show button state and press count", cmd_button },
     { "calc_pi", "calculate pi: calc_pi [terms]", cmd_calc_pi },
     { "main_time_exec", "superloop iteration: average and maximum", cmd_main_time_exec },
     { "main_time_reset", "reset maximum iteration", cmd_main_time_reset },
