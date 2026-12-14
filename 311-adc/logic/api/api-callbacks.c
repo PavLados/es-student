@@ -178,6 +178,12 @@ static void cmd_get_voltage(const command_t *command)
     printf("voltage: %.3f V\n", platform_voltage_read());
 }
 
+static void cmd_get_temp(const command_t *command)
+{
+    (void)command;
+    printf("temp: %.1f C\n", platform_temp_read());
+}
+
 const api_command_t api_commands[] = {
     { "info", "device passport", cmd_info },
     { "uptime", "time since reset", cmd_uptime },
@@ -187,6 +193,7 @@ const api_command_t api_commands[] = {
     { "led_period", "set blink period: led_period <period_ms>", cmd_led_period },
     { "button", "show button state and press count", cmd_button },
     { "get_voltage", "voltage on GP26, ADC input 0", cmd_get_voltage },
+    { "get_temp", "chip temperature, degrees Celsius", cmd_get_temp },
     { "pi_start", "start calculation: pi_start [<terms>]", cmd_pi_start },
     { "pi", "show pi or calculation status", cmd_pi },
     { "profiling", "show stopwatch results", cmd_profiling },
