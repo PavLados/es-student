@@ -175,7 +175,7 @@ static void cmd_button(const command_t *command)
            (unsigned)button_task_get_press_count());
 }
 
-static bool adc_busy(void)
+static bool report_busy_adc(void)
 {
     if (!platform_adc_busy())
     {
@@ -188,7 +188,7 @@ static bool adc_busy(void)
 static void cmd_get_voltage(const command_t *command)
 {
     (void)command;
-    if (adc_busy())
+    if (report_busy_adc())
     {
         return;
     }
@@ -198,7 +198,7 @@ static void cmd_get_voltage(const command_t *command)
 static void cmd_get_temp(const command_t *command)
 {
     (void)command;
-    if (adc_busy())
+    if (report_busy_adc())
     {
         return;
     }
@@ -226,7 +226,7 @@ void api_print_telemetry(const telemetry_record_t *record)
 
 static void cmd_tm_start(const command_t *command)
 {
-    if (adc_busy())
+    if (report_busy_adc())
     {
         return;
     }
