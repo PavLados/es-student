@@ -13,7 +13,7 @@ add_compile_options(-Wall)
 
 add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 target_compile_definitions(profiling PUBLIC PROFILING_ENABLED=1)
-target_compile_definitions(profiling PUBLIC PROFILING_MAX_STOPWATCHES=7)
+target_compile_definitions(profiling PUBLIC PROFILING_MAX_STOPWATCHES=8)
 
 add_library(platform STATIC
     platform/platform.c
@@ -33,6 +33,7 @@ add_library(logic STATIC
     logic/pi-task/pi-task.c
     logic/telemetry-task/telemetry-task.c
     logic/block-task/block-task.c
+    logic/stream-task/stream-task.c
 )
 target_include_directories(logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/logic)
 target_link_libraries(logic

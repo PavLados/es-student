@@ -8,6 +8,7 @@
 #include "profiling/profiling.h"
 #include "stdio-text-protocol/stdio-text-protocol.h"
 #include "platform/platform.h"
+#include "stream-task/stream-task.h"
 #include "telemetry-task/telemetry-task.h"
 
 #include <stddef.h>
@@ -21,6 +22,7 @@ typedef enum
     STOPWATCH_PI,
     STOPWATCH_TELEMETRY,
     STOPWATCH_BLOCK,
+    STOPWATCH_STREAM,
 } stopwatch_id_t;
 
 int main(void)
@@ -29,6 +31,7 @@ int main(void)
     led_task_init();
     button_task_init(led_task_next_state);
     telemetry_task_init(api_print_telemetry);
+    stream_task_init(api_send_frame);
     stdio_text_protocol_init();
     LOG_INF("%s %s\n", FIRMWARE_NAME, FIRMWARE_VERSION);
     profiling_stopwatch_init(STOPWATCH_LOOP, "loop");
@@ -38,6 +41,7 @@ int main(void)
     profiling_stopwatch_init(STOPWATCH_PI, "pi");
     profiling_stopwatch_init(STOPWATCH_TELEMETRY, "telemetry");
     profiling_stopwatch_init(STOPWATCH_BLOCK, "block");
+    profiling_stopwatch_init(STOPWATCH_STREAM, "stream");
 
     while (1)
     {
@@ -70,6 +74,10 @@ int main(void)
         profiling_start(STOPWATCH_BLOCK);
         block_task_handle();
         profiling_stop(STOPWATCH_BLOCK);
+
+        profiling_start(STOPWATCH_STREAM);
+        stream_task_handle();
+        profiling_stop(STOPWATCH_STREAM);
 
         profiling_stop(STOPWATCH_LOOP);
     }
