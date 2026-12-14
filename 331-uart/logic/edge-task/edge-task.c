@@ -54,6 +54,11 @@ bool edge_task_start(platform_line_mode_t mode, edge_task_callback_t on_done)
     return true;
 }
 
+bool edge_task_busy(void)
+{
+    return state != IDLE;
+}
+
 void edge_task_handle(void)
 {
     if (state == IDLE)

@@ -41,6 +41,11 @@ bool uart_task_start(platform_uart_t tx, platform_uart_t rx, const uint8_t *data
     return true;
 }
 
+bool uart_task_busy(void)
+{
+    return state != UART_STATE_IDLE;
+}
+
 void uart_task_handle(void)
 {
     switch (state)

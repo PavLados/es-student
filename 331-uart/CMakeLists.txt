@@ -13,13 +13,13 @@ add_compile_options(-Wall)
 
 add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 target_compile_definitions(profiling PUBLIC PROFILING_ENABLED=1)
-target_compile_definitions(profiling PUBLIC PROFILING_MAX_STOPWATCHES=7)
+target_compile_definitions(profiling PUBLIC PROFILING_MAX_STOPWATCHES=8)
 
 add_library(platform STATIC
     platform/platform.c
 )
 target_include_directories(platform PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(platform PRIVATE pico_stdlib hardware_adc hardware_uart)
+target_link_libraries(platform PRIVATE pico_stdlib hardware_adc hardware_uart hardware_dma)
 
 add_library(logic STATIC
     logic/api/api.c
@@ -29,6 +29,7 @@ add_library(logic STATIC
     logic/pi-task/pi-task.c
     logic/edge-task/edge-task.c
     logic/uart-task/uart-task.c
+    logic/block-task/block-task.c
 )
 target_include_directories(logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/logic)
 target_link_libraries(logic
