@@ -1,9 +1,17 @@
 #include "memory.h"
+#include "command.h"
+#include "device.h"
 
 #include <stdio.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include "hardware/regs/addressmap.h"
 #include "pico/stdlib.h"
+
+int main(void);
+
+uint32_t data_variable = 100;
+uint32_t bss_variable;
 
 extern char __flash_binary_start;
 extern char __flash_binary_end;
@@ -55,4 +63,38 @@ void mem_info(void)
            (unsigned)PICO_FLASH_SIZE_BYTES);
     printf("  ram used    %8u = data %u + bss %u\n", data + bss, data, bss);
     printf("  ram free    %8u for heap and %u for stack\n", heap, stack);
+}
+
+void fw_info(void)
+{
+    data_variable++;
+    bss_variable++;
+
+    const uint16_t *main_code = (const uint16_t *)((uintptr_t)main & ~1u);
+    const uint16_t *fw_code = (const uint16_t *)((uintptr_t)fw_info & ~1u);
+    uint32_t stack_variable = 1946;
+    uint32_t *heap_variable = malloc(sizeof(uint32_t));
+
+    printf("object          address     value\n");
+    printf("main            0x%08x  0x%04x\n", (unsigned)(uintptr_t)main, (unsigned)*main_code);
+    printf("fw_info         0x%08x  0x%04x\n", (unsigned)(uintptr_t)fw_info, (unsigned)*fw_code);
+    printf("commands        0x%08x\n", (unsigned)(uintptr_t)commands);
+
+    for (uint i = 0; i < command_count; i++)
+    {
+        printf("- %-13s 0x%08x\n", commands[i].name, (unsigned)(uintptr_t)commands[i].handler);
+    }
+
+    printf("DEVICE_PROJECT  0x%08x  %s\n", (unsigned)(uintptr_t)DEVICE_PROJECT, DEVICE_PROJECT);
+    printf("DEVICE_BOARD    0x%08x  %s\n", (unsigned)(uintptr_t)DEVICE_BOARD, DEVICE_BOARD);
+    printf("data_variable   0x%08x  %u\n", (unsigned)(uintptr_t)&data_variable, (unsigned)data_variable);
+    printf("bss_variable    0x%08x  %u\n", (unsigned)(uintptr_t)&bss_variable, (unsigned)bss_variable);
+    printf("stack_variable  0x%08x  %u\n", (unsigned)(uintptr_t)&stack_variable, (unsigned)stack_variable);
+
+    if (heap_variable != NULL)
+    {
+        *heap_variable = 1951;
+        printf("heap_variable   0x%08x  %u\n", (unsigned)(uintptr_t)heap_variable, (unsigned)*heap_variable);
+        free(heap_variable);
+    }
 }
