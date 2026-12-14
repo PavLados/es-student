@@ -21,7 +21,7 @@ typedef enum {
     PLATFORM_UART1,
 } platform_uart_t;
 
-#define UART_BAUD 115200
+extern const uint32_t UART_BAUD;
 #define PLATFORM_UART_FE 0x1
 #define PLATFORM_UART_PE 0x2
 #define PLATFORM_UART_BE 0x4
