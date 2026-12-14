@@ -1,8 +1,11 @@
 #include "clock.h"
+#include "log.h"
 
 #include <stdio.h>
 #include "pico/stdlib.h"
 #include "hardware/clocks.h"
+
+const uint32_t CLK_SYS_LOW_KHZ = 62500;
 
 static void row(const char *name, uint32_t set_khz, uint32_t measured_khz)
 {
@@ -23,4 +26,28 @@ void clk_info(void)
 void uptime(void)
 {
     printf("uptime: %llu ms\n", time_us_64() / 1000);
+}
+
+// При PICO_CLOCK_ADJUST_PERI_CLOCK_WITH_SYS_CLOCK = 0 функция set_sys_clock_pll()
+// при каждой смене частоты подключает clk_peri к PLL_USB (48 МГц).
+static void clk_sys_set(uint32_t khz)
+{
+    if (set_sys_clock_khz(khz, false))
+    {
+        LOG_INF("clk_sys %u kHz\n", (unsigned)khz);
+    }
+    else
+    {
+        LOG_ERR("clk_sys %u kHz is not set\n", (unsigned)khz);
+    }
+}
+
+void clk_sys_low(void)
+{
+    clk_sys_set(CLK_SYS_LOW_KHZ);
+}
+
+void clk_sys_default(void)
+{
+    clk_sys_set(SYS_CLK_KHZ);
 }
