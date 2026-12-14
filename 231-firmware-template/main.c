@@ -3,6 +3,7 @@
 #include "device.h"
 #include "led-task.h"
 #include "log.h"
+#include "pi-task.h"
 #include "profiling.h"
 #include "stdio-text-protocol.h"
 #include "pico/stdlib.h"
@@ -21,6 +22,7 @@ int main(void)
         profiling_iteration();
         led_task_handle();
         button_task_handle();
+        pi_task_handle();
 
         const command_t *command = stdio_text_protocol_handle();
         if (command != NULL)

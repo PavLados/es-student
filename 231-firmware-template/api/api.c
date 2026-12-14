@@ -2,6 +2,7 @@
 #include "button-task.h"
 #include "device.h"
 #include "led-task.h"
+#include "pi-task.h"
 #include "profiling.h"
 #include "pico/stdlib.h"
 
@@ -20,8 +21,7 @@ typedef struct
     api_callback_t callback;
 } api_command_t;
 
-static const uint CALC_PI_TERMS = 1000000;
-static volatile double pi_result;
+static const uint32_t DEFAULT_PI_TERMS = 1000000;
 
 static bool parse_u32(const char *text, uint32_t *value)
 {
@@ -42,20 +42,6 @@ static bool parse_u32(const char *text, uint32_t *value)
     return true;
 }
 
-static double calc_pi(uint terms)
-{
-    double sum = 0.0;
-    double sign = 1.0;
-
-    for (uint k = 0; k < terms; k++)
-    {
-        sum += sign / (2.0 * k + 1.0);
-        sign = -sign;
-    }
-
-    return 4.0 * sum;
-}
-
 static void cmd_info(const command_t *command)
 {
     (void)command;
@@ -68,12 +54,12 @@ static void cmd_uptime(const command_t *command)
     printf("uptime: %llu ms\n", time_us_64() / 1000);
 }
 
-static void cmd_calc_pi(const command_t *command)
+static void cmd_pi_start(const command_t *command)
 {
-    uint32_t terms = CALC_PI_TERMS;
+    uint32_t terms = DEFAULT_PI_TERMS;
     if (command->argc > 1 || (command->argc == 1 && !parse_u32(command->argv[0], &terms)))
     {
-        printf("error: usage calc_pi [terms]\n");
+        printf("error: usage pi_start [<terms>]\n");
         return;
     }
     if (terms == 0)
@@ -82,12 +68,31 @@ static void cmd_calc_pi(const command_t *command)
         return;
     }
 
-    uint64_t start_us = time_us_64();
-    pi_result = calc_pi(terms);
-    uint64_t spent_us = time_us_64() - start_us;
+    if (!pi_task_start(terms))
+    {
+        printf("error: pi is busy\n");
+        return;
+    }
+    printf("pi: started, %u terms\n", (unsigned)terms);
+}
 
-    printf("pi: %.9f\n", pi_result);
-    printf("time: %llu ms\n", spent_us / 1000);
+static void cmd_pi(const command_t *command)
+{
+    (void)command;
+    double result;
+    uint64_t elapsed_ms;
+    switch (pi_task_get_result(&result, &elapsed_ms))
+    {
+    case PI_NOT_STARTED:
+        printf("pi: not started\n");
+        break;
+    case PI_RUNNING:
+        printf("pi: running\n");
+        break;
+    case PI_READY:
+        printf("pi: %.9f in %llu ms\n", result, elapsed_ms);
+        break;
+    }
 }
 
 static void cmd_main_time_exec(const command_t *command)
@@ -161,7 +166,8 @@ static const api_command_t api_commands[] = {
     { "led_blink", "blink LED", cmd_led_blink },
     { "led_period", "set blink period: led_period <period_ms>", cmd_led_period },
     { "button", "show button state and press count", cmd_button },
-    { "calc_pi", "calculate pi: calc_pi [terms]", cmd_calc_pi },
+    { "pi_start", "start calculation: pi_start [<terms>]", cmd_pi_start },
+    { "pi", "show pi or calculation status", cmd_pi },
     { "main_time_exec", "superloop iteration: average and maximum", cmd_main_time_exec },
     { "main_time_reset", "reset maximum iteration", cmd_main_time_reset },
 };
