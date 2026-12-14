@@ -1,5 +1,5 @@
 #include "pi-task.h"
-#include "pico/stdlib.h"
+#include "systime/systime.h"
 
 // 80 членов по 4,7 мкс занимают около 376 мкс из 500 мкс.
 #define PI_TERMS_PER_CALL 80
@@ -23,7 +23,7 @@ bool pi_task_start(uint32_t terms)
     pi_k = 0;
     sum = 0.0;
     sign = 1.0;
-    start_us = time_us_64();
+    start_us = systime_us();
     pi_state = PI_RUNNING;
     return true;
 }
@@ -43,7 +43,7 @@ void pi_task_handle(void)
 
     if (pi_k == pi_terms)
     {
-        end_us = time_us_64();
+        end_us = systime_us();
         pi_state = PI_READY;
     }
 }

@@ -1,5 +1,6 @@
 #include "button-task.h"
 #include "led-task.h"
+#include "systime/systime.h"
 #include "pico/stdlib.h"
 
 #define BUTTON_PIN 15
@@ -29,7 +30,7 @@ void button_task_init(void)
 void button_task_handle(void)
 {
     bool pressed = !gpio_get(BUTTON_PIN);
-    uint64_t now_us = time_us_64();
+    uint64_t now_us = systime_us();
 
     switch (button_state)
     {
