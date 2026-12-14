@@ -43,6 +43,9 @@ uint32_t platform_stream_overruns(void);
 void platform_write(const void *data, uint32_t bytes);
 
 void platform_init(void);
+bool platform_watchdog_enable(uint32_t timeout_ms);
+void platform_watchdog_feed(void);
+bool platform_watchdog_caused_reset(uint32_t *restarts);
 bool platform_tone_set(uint32_t freq_hz);
 void platform_led_set(bool on);
 bool platform_blink_start(uint32_t period_ms);
