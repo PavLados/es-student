@@ -1,0 +1,64 @@
+задание: 3.2.3
+проект: 321-audio-recorder
+устройство: 2e8a:000a
+серийный номер: E6616407E33D6428
+порт: /dev/cu.usbmodem1201
+начало: 2026-12-14T23:00:16
+   0.000 --> 
+   0.540 --> help
+   0.541 <-- help
+   0.541 <-- help             list of commands
+   0.541 <-- info             device passport
+   0.541 <-- uptime           time since reset
+   0.541 <-- led_enable       turn LED on
+   0.541 <-- led_disable      turn LED off
+   0.541 <-- led_blink        blink LED
+   0.542 <-- led_period       set blink period: led_period <period_ms>
+   0.542 <-- timer_blink_start blink led by timer: timer_blink_start <period_ms>
+   0.542 <-- timer_blink_stop stop timer blink, number of toggles
+   0.542 <-- cap_start        start capture: cap_start <N> <period_us>
+   0.542 <-- cap_dump         show captured samples
+   0.542 <-- dma_cap          capture a block: dma_cap <N>
+   0.542 <-- button           show button state and press count
+   0.542 <-- get_voltage      voltage on GP26, ADC input 0
+   0.542 <-- get_temp         chip temperature, degrees Celsius
+   0.542 <-- charge_on        charge the capacitor
+   0.542 <-- charge_off       discharge the capacitor
+   0.543 <-- tm_start         start telemetry: tm_start [<period_ms>]
+   0.543 <-- tm_stop          stop telemetry
+   0.543 <-- pi_start         start calculation: pi_start [<terms>]
+   0.543 <-- pi               show pi or calculation status
+   0.543 <-- profiling        show stopwatch results
+   0.595 <-- profiling_reset  reset stopwatch results
+   1.554 --> info
+   1.609 <-- info
+   1.609 <-- name: es-recorder
+   1.609 <-- version: 1.0.0
+   1.609 <-- project: 321-audio-recorder
+   1.609 <-- repo: https://github.com/PavLados/es-student
+   1.609 <-- board: pico
+   1.609 <-- serial: E6616407E33D6428
+   1.609 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.609 <-- pico-sdk: 2.3.0
+   2.594 --> dma_cap 1000
+   2.646 <-- dma_cap 1000
+   2.646 <-- dma_cap: 1000 samples in 22677 us, expected 22675 us, min 17 max 22 mean 19.7
+   3.136 --> dma_cap 4410
+   3.187 <-- dma_cap 4410
+   3.238 <-- dma_cap: 4410 samples in 100001 us, expected 100000 us, min 12 max 28 mean 19.7
+   3.666 --> dma_cap 8192
+   3.718 <-- dma_cap 8192
+   3.880 <-- dma_cap: 8192 samples in 185761 us, expected 185759 us, min 11 max 26 mean 19.8
+   4.202 --> uptime
+   4.256 <-- uptime
+   4.256 <-- uptime: 24930 ms
+   4.741 --> dma_cap 0
+   4.791 <-- dma_cap 0
+   4.791 <-- error: N must be 1..8192
+   5.275 --> dma_cap 9000
+   5.325 <-- dma_cap 9000
+   5.325 <-- error: N must be 1..8192
+   5.814 --> dma_cap
+   5.866 <-- dma_cap
+   5.866 <-- error: usage dma_cap <N>
+итог: отправлено кадров 10, принято строк 47
