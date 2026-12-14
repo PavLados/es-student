@@ -1,0 +1,63 @@
+задание: 2.2.2
+проект: 221-command-time
+устройство: 2e8a:000a
+серийный номер: E6616407E33D6428
+порт: /dev/cu.usbmodem11201
+начало: 2026-12-14T20:10:12
+   0.000 --> uptime
+   0.001 <-- uptime
+   0.001 <-- dbg read_line:123 got uptime
+   0.001 <-- uptime: 1256 ms
+   0.408 --> boot_info
+   0.409 <-- boot_info
+   0.409 <-- dbg read_line:123 got boot_info
+   0.409 <-- vector table   0x10000100
+   0.410 <-- stack top    0x20042000
+   0.410 <-- reset        0x100001f7
+   0.410 <-- reset (even) 0x100001f6
+   0.410 <-- gpio in        0xd0000004
+   0.411 <-- led bit      1
+   0.411 <-- gpio_get     1
+   0.818 --> uptime
+   0.818 <-- uptime
+   0.818 <-- dbg read_line:123 got uptime
+   0.819 <-- uptime: 2073 ms
+   1.228 --> boot_info
+   1.228 <-- boot_info
+   1.229 <-- dbg read_line:123 got boot_info
+   1.229 <-- vector table   0x10000100
+   1.229 <-- stack top    0x20042000
+   1.230 <-- reset        0x100001f7
+   1.230 <-- reset (even) 0x100001f6
+   1.230 <-- gpio in        0xd0000004
+   1.231 <-- led bit      0
+   1.231 <-- gpio_get     0
+   1.637 --> uptime
+   1.638 <-- uptime
+   1.638 <-- dbg read_line:123 got uptime
+   1.638 <-- uptime: 2893 ms
+   2.048 --> boot_info
+   2.048 <-- boot_info
+   2.049 <-- dbg read_line:123 got boot_info
+   2.049 <-- vector table   0x10000100
+   2.049 <-- stack top    0x20042000
+   2.049 <-- reset        0x100001f7
+   2.049 <-- reset (even) 0x100001f6
+   2.050 <-- gpio in        0xd0000004
+   2.050 <-- led bit      0
+   2.050 <-- gpio_get     0
+   2.460 --> uptime
+   2.461 <-- uptime
+   2.461 <-- dbg read_line:123 got uptime
+   2.461 <-- uptime: 3716 ms
+   2.871 --> boot_info
+   2.872 <-- boot_info
+   2.872 <-- dbg read_line:123 got boot_info
+   2.872 <-- vector table   0x10000100
+   2.872 <-- stack top    0x20042000
+   2.872 <-- reset        0x100001f7
+   2.872 <-- reset (even) 0x100001f6
+   2.872 <-- gpio in        0xd0000004
+   2.872 <-- led bit      0
+   2.872 <-- gpio_get     0
+итог: отправлено команд 8, принято строк 48
