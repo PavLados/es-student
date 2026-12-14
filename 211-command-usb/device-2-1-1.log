@@ -1,0 +1,28 @@
+задание: 2.1.1
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: E6616407E33D6428
+порт: /dev/cu.usbmodem11201
+начало: 2026-12-14T19:00:48
+   0.000 --> enable
+   0.134 <-- enable
+   0.135 <-- dbg read_line:68 got enable
+   0.135 <-- inf handle_command:31 led on
+   2.151 --> disable
+   2.295 <-- disable
+   2.295 <-- dbg read_line:68 got disable
+   2.295 <-- inf handle_command:36 led off
+   4.306 --> info
+   4.396 <-- info
+   4.396 <-- dbg read_line:68 got info
+   4.396 <-- project: 211-command-usb
+   4.396 <-- repo: https://github.com/PavLados/es-student
+   4.396 <-- board: pico
+   4.396 <-- serial: E6616407E33D6428
+   4.396 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   4.397 <-- pico-sdk: 2.3.0
+   6.412 --> nosuchcommand
+   6.677 <-- nosuchcommand
+   6.677 <-- dbg read_line:68 got nosuchcommand
+   6.677 <-- err handle_command:48 unknown command: nosuchcommand
+итог: отправлено команд 4, принято строк 17
