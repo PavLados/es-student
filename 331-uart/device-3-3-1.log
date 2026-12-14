@@ -1,0 +1,52 @@
+задание: 3.3.1
+проект: 331-uart
+конденсатор, мкФ: 4.7
+устройство: 2e8a:000a
+серийный номер: E6616407E33D6428
+порт: /dev/cu.usbmodem11201
+начало: 2026-12-15T00:23:33
+   0.000 --> 
+   0.533 --> help
+   0.534 <-- help
+   0.534 <-- help             list of commands
+   0.534 <-- info             device passport
+   0.534 <-- uptime           time since reset
+   0.534 <-- led_enable       turn LED on
+   0.534 <-- led_disable      turn LED off
+   0.534 <-- led_blink        blink LED
+   0.535 <-- led_period       set blink period: led_period <period_ms>
+   0.535 <-- button           show button state and press count
+   0.535 <-- edge             rise and fall of the RC line: edge pp|od
+   0.535 <-- pi_start         start calculation: pi_start [<terms>]
+   0.535 <-- pi               show pi or calculation status
+   0.588 <-- profiling        show stopwatch results
+   0.588 <-- profiling_reset  reset stopwatch results
+   1.550 --> info
+   1.606 <-- info
+   1.606 <-- name: es-uart
+   1.606 <-- version: 1.0.0
+   1.606 <-- project: 331-uart
+   1.606 <-- repo: https://github.com/PavLados/es-student
+   1.606 <-- board: pico
+   1.606 <-- serial: E6616407E33D6428
+   1.606 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.606 <-- pico-sdk: 2.3.0
+   2.568 --> edge pp
+   2.622 <-- edge pp
+   2.622 <-- edge pp: rise 4.3 ms, fall 4.2 ms
+   5.582 --> edge od
+   5.635 <-- edge od
+   6.168 <-- edge od: rise 170.3 ms, fall 4.2 ms
+  10.618 --> edge pp
+  10.673 <-- edge pp
+  10.673 <-- edge pp: rise 4.3 ms, fall 4.2 ms
+  13.621 --> edge od
+  13.674 <-- edge od
+  14.159 <-- edge od: rise 170.2 ms, fall 4.2 ms
+  18.652 --> edge xx
+  18.707 <-- edge xx
+  18.707 <-- error: usage edge pp|od
+  19.192 --> edge
+  19.244 <-- edge
+  19.244 <-- error: usage edge pp|od
+итог: отправлено кадров 9, принято строк 35
