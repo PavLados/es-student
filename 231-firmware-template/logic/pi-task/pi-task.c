@@ -1,4 +1,4 @@
-#include "pi-task.h"
+#include "pi-task/pi-task.h"
 #include "systime/systime.h"
 
 // 80 членов по 4,7 мкс занимают около 376 мкс из 500 мкс.

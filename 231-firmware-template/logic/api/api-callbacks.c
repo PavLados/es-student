@@ -1,9 +1,9 @@
-#include "api.h"
-#include "button-task.h"
+#include "api/api-commands.h"
+#include "button-task/button-task.h"
 #include "device/device.h"
 #include "firmware.h"
-#include "led-task.h"
-#include "pi-task.h"
+#include "led-task/led-task.h"
+#include "pi-task/pi-task.h"
 #include "profiling/profiling.h"
 #include "systime/systime.h"
 
@@ -11,16 +11,6 @@
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-
-typedef void (*api_callback_t)(const command_t *command);
-
-typedef struct
-{
-    const char *name;
-    const char *help;
-    api_callback_t callback;
-} api_command_t;
 
 static const uint32_t DEFAULT_PI_TERMS = 1000000;
 
@@ -181,7 +171,7 @@ static void cmd_button(const command_t *command)
            (unsigned)button_task_get_press_count());
 }
 
-static const api_command_t api_commands[] = {
+const api_command_t api_commands[] = {
     { "info", "device passport", cmd_info },
     { "uptime", "time since reset", cmd_uptime },
     { "led_enable", "turn LED on", cmd_led_enable },
@@ -195,34 +185,4 @@ static const api_command_t api_commands[] = {
     { "profiling_reset", "reset stopwatch results", cmd_profiling_reset },
 };
 
-static const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);
-
-void api_handle(const command_t *command)
-{
-    if (command->truncated)
-    {
-        printf("error: command longer than 63 characters or 4 arguments\n");
-        return;
-    }
-
-    if (strcmp(command->name, "help") == 0)
-    {
-        printf("%-16s %s\n", "help", "list of commands");
-        for (uint32_t i = 0; i < api_command_count; i++)
-        {
-            printf("%-16s %s\n", api_commands[i].name, api_commands[i].help);
-        }
-        return;
-    }
-
-    for (uint32_t i = 0; i < api_command_count; i++)
-    {
-        if (strcmp(command->name, api_commands[i].name) == 0)
-        {
-            api_commands[i].callback(command);
-            return;
-        }
-    }
-
-    printf("error: unknown command '%s', try help\n", command->name);
-}
+const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);
