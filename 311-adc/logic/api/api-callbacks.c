@@ -187,6 +187,20 @@ static void cmd_get_temp(const command_t *command)
     printf("temp: %.1f C\n", platform_temp_read());
 }
 
+static void cmd_charge_on(const command_t *command)
+{
+    (void)command;
+    platform_charge_set(true);
+    printf("charge: on\n");
+}
+
+static void cmd_charge_off(const command_t *command)
+{
+    (void)command;
+    platform_charge_set(false);
+    printf("charge: off\n");
+}
+
 void api_print_telemetry(const telemetry_record_t *record)
 {
     printf("tm: %llu %.3f %.1f\n", (unsigned long long)record->time_us, record->voltage_v, record->temp_c);
@@ -225,6 +239,8 @@ const api_command_t api_commands[] = {
     { "button", "show button state and press count", cmd_button },
     { "get_voltage", "voltage on GP26, ADC input 0", cmd_get_voltage },
     { "get_temp", "chip temperature, degrees Celsius", cmd_get_temp },
+    { "charge_on", "charge the capacitor", cmd_charge_on },
+    { "charge_off", "discharge the capacitor", cmd_charge_off },
     { "tm_start", "start telemetry: tm_start [<period_ms>]", cmd_tm_start },
     { "tm_stop", "stop telemetry", cmd_tm_stop },
     { "pi_start", "start calculation: pi_start [<terms>]", cmd_pi_start },
