@@ -3,7 +3,9 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#ifndef PROFILING_MAX_STOPWATCHES
 #define PROFILING_MAX_STOPWATCHES 5
+#endif
 
 // 32-битная сумма длительностей в микросекундах переполняется примерно за 71 минуту.
 typedef struct
