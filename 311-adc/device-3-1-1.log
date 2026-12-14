@@ -1,0 +1,42 @@
+задание: 3.1.1
+проект: 311-adc
+устройство: 2e8a:000a
+серийный номер: E6616407E33D6428
+порт: /dev/cu.usbmodem1201
+начало: 2026-12-14T22:17:17
+   0.000 --> 
+   0.527 --> help
+   0.528 <-- help
+   0.528 <-- help             list of commands
+   0.528 <-- info             device passport
+   0.528 <-- uptime           time since reset
+   0.528 <-- led_enable       turn LED on
+   0.528 <-- led_disable      turn LED off
+   0.528 <-- led_blink        blink LED
+   0.529 <-- led_period       set blink period: led_period <period_ms>
+   0.529 <-- button           show button state and press count
+   0.529 <-- get_voltage      voltage on GP26, ADC input 0
+   0.529 <-- pi_start         start calculation: pi_start [<terms>]
+   0.529 <-- pi               show pi or calculation status
+   0.529 <-- profiling        show stopwatch results
+   0.580 <-- profiling_reset  reset stopwatch results
+   1.553 --> info
+   1.608 <-- info
+   1.608 <-- name: es-adc
+   1.608 <-- version: 1.0.0
+   1.608 <-- project: 311-adc
+   1.608 <-- repo: https://github.com/PavLados/es-student
+   1.608 <-- board: pico
+   1.608 <-- serial: E6616407E33D6428
+   1.608 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.608 <-- pico-sdk: 2.3.0
+   2.578 --> get_voltage
+   2.629 <-- get_voltage
+   2.630 <-- voltage: 0.910 V
+   3.601 --> get_voltage
+   3.651 <-- get_voltage
+   3.651 <-- voltage: 0.761 V
+   4.611 --> get_voltage
+   4.666 <-- get_voltage
+   4.666 <-- voltage: 0.542 V
+итог: отправлено кадров 6, принято строк 29
